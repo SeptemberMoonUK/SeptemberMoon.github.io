@@ -17,6 +17,8 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 
+const LABEL_IMAGE_UPLOAD_ENDPOINT =
+  "https://september-moon-image-upload.septembermoonclothing.workers.dev";
 
 let labels = [];
 let editingLabelId = null;
