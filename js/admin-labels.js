@@ -313,6 +313,30 @@ function createLabelDialog() {
       updateImagePreview
     );
 
+    $("#labelImageFile")
+  .addEventListener(
+    "change",
+    () => {
+      const file =
+        $("#labelImageFile")
+          .files[0];
+
+      const preview =
+        $("#labelImagePreview");
+
+      if (!file) {
+        updateImagePreview();
+        return;
+      }
+
+      preview.src =
+        URL.createObjectURL(file);
+
+      preview.hidden =
+        false;
+    }
+  );
+
 
   $("#labelForm")
     .addEventListener(
