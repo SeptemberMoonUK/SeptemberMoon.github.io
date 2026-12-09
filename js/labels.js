@@ -1,7 +1,7 @@
 const labels = [
   {
     name: "Bryan",
-    image: "images/labels/bryan.png",
+    image: "images/labels/Bryan.png",
     category: "Mid-Premium",
     description:
       "Known for beautifully detailed children's dresses, often frills, lace and calico prints."
