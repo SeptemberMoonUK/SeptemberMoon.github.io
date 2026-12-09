@@ -35,6 +35,184 @@ function escapeHtml(value = "") {
     .replaceAll("'", "&#039;");
 }
 
+async function optimiseLabelImage(file) {
+  if (file.type === "image/gif") {
+    return file;
+  }
+
+  const bitmap =
+    await createImageBitmap(file);
+
+  const maxDimension =
+    1000;
+
+  const scale =
+    Math.min(
+      1,
+      maxDimension /
+        Math.max(
+          bitmap.width,
+          bitmap.height
+        )
+    );
+
+  const width =
+    Math.max(
+      1,
+      Math.round(
+        bitmap.width * scale
+      )
+    );
+
+  const height =
+    Math.max(
+      1,
+      Math.round(
+        bitmap.height * scale
+      )
+    );
+
+  const canvas =
+    document.createElement(
+      "canvas"
+    );
+
+  canvas.width =
+    width;
+
+  canvas.height =
+    height;
+
+  const context =
+    canvas.getContext("2d");
+
+  if (!context) {
+    bitmap.close?.();
+
+    throw new Error(
+      "Could not optimise the label image."
+    );
+  }
+
+  context.drawImage(
+    bitmap,
+    0,
+    0,
+    width,
+    height
+  );
+
+  bitmap.close?.();
+
+  const blob =
+    await new Promise(
+      (resolve) => {
+        canvas.toBlob(
+          resolve,
+          "image/webp",
+          0.82
+        );
+      }
+    );
+
+  if (!blob) {
+    throw new Error(
+      "Could not optimise the label image."
+    );
+  }
+
+  const originalName =
+    file.name.replace(
+      /\.[^.]+$/,
+      ""
+    );
+
+  return new File(
+    [blob],
+    `${originalName}.webp`,
+    {
+      type: "image/webp",
+      lastModified:
+        Date.now()
+    }
+  );
+}
+
+async function uploadLabelImage(file) {
+  const user =
+    auth.currentUser;
+
+
+  if (!user) {
+    throw new Error(
+      "You must be signed in to upload a label image."
+    );
+  }
+
+
+  const optimisedFile =
+    await optimiseLabelImage(file);
+
+
+  const idToken =
+    await user.getIdToken(true);
+
+
+  const formData =
+    new FormData();
+
+
+  formData.append(
+    "file",
+    optimisedFile,
+    optimisedFile.name
+  );
+
+
+  formData.append(
+    "folder",
+    "images/labels"
+  );
+
+
+  const response =
+    await fetch(
+      LABEL_IMAGE_UPLOAD_ENDPOINT,
+      {
+        method: "POST",
+
+        headers: {
+          "Authorization":
+            `Bearer ${idToken}`
+        },
+
+        body:
+          formData
+      }
+    );
+
+
+  const result =
+    await response.json();
+
+
+  if (!response.ok) {
+    throw new Error(
+      result?.error ||
+      "Could not upload the label image."
+    );
+  }
+
+
+  if (!result.path) {
+    throw new Error(
+      "The uploaded image path was not returned."
+    );
+  }
+
+
+  return result.path;
+}
 
 function showToast(
   message,
