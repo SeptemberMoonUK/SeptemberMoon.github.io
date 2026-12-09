@@ -377,23 +377,10 @@ function createLabelDialog() {
             images/labels/Bryan.png
           </small>
         </label>
-        <label
-  class="field field--span-2"
+        <input
+  id="labelImage"
+  type="hidden"
 >
-  <span>
-    Upload label image
-  </span>
-
-  <input
-    id="labelImageFile"
-    type="file"
-    accept="image/*"
-  >
-
-  <small>
-    Images will be resized and optimised automatically.
-  </small>
-</label>
 
 
         <div
