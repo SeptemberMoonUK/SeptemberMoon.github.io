@@ -863,10 +863,35 @@ async function saveLabel(event) {
         .trim();
 
 
-    const image =
-      $("#labelImage")
-        .value
-        .trim();
+    let image =
+  $("#labelImage")
+    .value
+    .trim();
+
+
+const imageFile =
+  $("#labelImageFile")
+    .files[0];
+
+
+if (imageFile) {
+  saveButton.textContent =
+    "Uploading image…";
+
+
+  image =
+    await uploadLabelImage(
+      imageFile
+    );
+
+
+  $("#labelImage").value =
+    image;
+
+
+  saveButton.textContent =
+    "Saving label…";
+}
 
 
     if (!name) {
