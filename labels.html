@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html class="site-checking" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ – September Moon</title>
+  <meta name="description" content="Frequently asked questions about September Moon orders, products, delivery and more.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="faq.css?v=1">
+  <script>setTimeout(()=>document.documentElement.classList.remove('site-checking'),3000)</script>
+  <script type="module" src="js/site.js?v=1"></script>
+  <script type="module" src="js/faq.js?v=1"></script>
+</head>
+<body>
+  <div class="topbar">
+    <p><strong>Welcome to September Moon</strong> — ✨ Fashion Born From Moonbeams ✨</p>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="September Moon home">
+        <img src="nlogo.png" alt="" class="brand__icon">
+        <img src="nlword.png" alt="September Moon" class="brand__word">
+      </a>
+
+      <button class="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="Coming-Soon.html">Coming Soon</a>
+        <a href="story.html">Our story</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+        <a class="nav__cta" href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section faq-page">
+      <div class="container faq-shell">
+        <div class="faq-intro">
+          <p class="eyebrow">September Moon</p>
+          <h1>Frequently Asked Questions</h1>
+          <p>
+            A little place for the questions we get asked most often.
+            Tap any question below to reveal the answer.
+          </p>
+        </div>
+
+        <main class="label-guide">
+  <section class="label-guide__intro">
+    <h1>Vintage Label Guide</h1>
+
+    <p>
+      Explore some of the vintage childrenswear labels we come across,
+      learn a little about their history, and see how we categorise them.
+    </p>
+  </section>
+
+
+  <section
+    id="labelGrid"
+    class="label-grid"
+    aria-label="Vintage clothing labels"
+  >
+    <!-- Label cards will be added here by JavaScript -->
+  </section>
+</main>
+
+
+<div
+  id="labelModal"
+  class="label-modal"
+  hidden
+>
+  <div
+    class="label-modal__backdrop"
+    data-close-label-modal
+  ></div>
+
+  <div
+    class="label-modal__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="labelModalTitle"
+  >
+    <button
+      class="label-modal__close"
+      type="button"
+      aria-label="Close"
+      data-close-label-modal
+    >
+      ×
+    </button>
+
+    <img
+      id="labelModalImage"
+      class="label-modal__image"
+      src=""
+      alt=""
+    >
+
+    <h2
+      id="labelModalTitle"
+      class="label-modal__title"
+    ></h2>
+
+    <div
+      id="labelModalCategory"
+      class="label-modal__category"
+    ></div>
+
+    <p
+      id="labelModalDescription"
+      class="label-modal__description"
+    ></p>
+  </div>
+</div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> September Moon</p>
+      <p class="footer__small">Magical Outfits for Magical Memories!</p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector(".menuBtn");
+    const nav = document.querySelector(".nav");
+    btn?.addEventListener("click", () => {
+      const open = nav.classList.toggle("nav--open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script src="js/labels.js?v=1"></script>
+</body>
+</html>

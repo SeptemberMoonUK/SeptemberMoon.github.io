@@ -1561,6 +1561,26 @@ const selectedFilterIds =
   $$('input[name="productFilter"]:checked')
     .map((input) => input.value);
 
+      const isSold =
+  $("#productSold")
+    .checked;
+
+
+const wasSold =
+  Boolean(existing?.sold);
+
+
+const soldAt =
+  isSold
+    ? (
+        !wasSold
+          ? serverTimestamp()
+          : (
+              existing?.soldAt ??
+              serverTimestamp()
+            )
+      )
+    : null;
 
     const data = {
       title:
@@ -1608,8 +1628,9 @@ const selectedFilterIds =
           .checked,
 
       sold:
-        $("#productSold")
-          .checked,
+  isSold,
+
+soldAt,
 
       featuredOrder:
         existing?.featuredOrder ??
