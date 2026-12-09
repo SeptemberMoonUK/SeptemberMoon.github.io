@@ -1121,3 +1121,18 @@ html.festive-theme .festive-divider {
 
   opacity: .7;
 }
+
+/* Festive repeating wallpaper */
+html.festive-theme body {
+  background-image:
+    url("images/vintage-xmas-wallpaper.png");
+
+  background-repeat: repeat;
+
+  background-size: 500px auto;
+
+  background-position:
+    top left;
+
+  background-attachment: fixed;
+}
