@@ -40,6 +40,47 @@ function escapeHtml(value = "") {
     .replaceAll("'", "&#039;");
 }
 
+async function loadLabels() {
+  if (!grid) {
+    return;
+  }
+
+
+  try {
+    const snapshot =
+      await getDocs(
+        query(
+          collection(db, "labels"),
+          where("visible", "==", true)
+        )
+      );
+
+
+    labels =
+      snapshot.docs.map(
+        (item) => ({
+          id: item.id,
+          ...item.data()
+        })
+      );
+
+
+    renderLabels();
+
+  } catch (error) {
+    console.error(
+      "Could not load vintage labels:",
+      error
+    );
+
+
+    grid.innerHTML = `
+      <p>
+        The label guide could not be loaded.
+      </p>
+    `;
+  }
+}
 
 function renderLabels() {
   if (!grid) {
@@ -165,4 +206,4 @@ document.addEventListener(
 );
 
 
-renderLabels();
+loadLabels();
