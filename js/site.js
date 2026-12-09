@@ -502,6 +502,10 @@ async function checkMaintenance() {
   try {
     const snapshot = await getDoc(doc(db, "settings", "site"));
     const settings = snapshot.exists() ? snapshot.data() : null;
+    document.documentElement.classList.toggle(
+  "festive-theme",
+  Boolean(settings.festiveTheme)
+);
     if (settings?.maintenanceMode) {
       const target = new URL("maintenance.html", window.location.href);
       window.location.replace(target.href);
