@@ -1,29 +1,16 @@
-const labels = [
-  {
-    name: "Bryan",
-    image: "images/labels/Bryan.png",
-    category: "Mid-Premium",
-    description:
-      "Known for beautifully detailed children's dresses, often frills, lace and calico prints."
-  },
+import {
+  db
+} from "./firebase.js";
 
-  {
-    name: "Youngland",
-    image: "images/labels/youngland.png",
-    category: "Mid-Premium",
-    description:
-      "A popular vintage childrenswear brand known for decorative dresses, playful prints and classic occasion styles."
-  },
+import {
+  collection,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
-  {
-    name: "Carter's",
-    image: "images/labels/carters.png",
-    category: "Standard",
-    description:
-      "A long-established children's clothing brand known for practical everyday pieces, babywear and traditional children's styles."
-  }
-];
 
+let labels = [];
 
 const grid =
   document.querySelector("#labelGrid");
