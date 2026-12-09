@@ -1160,3 +1160,36 @@ html.festive-theme #heroImage {
   content:
     url("images/heroimage2.png");
 }
+
+/* ============================================================
+   Festive top bar + header
+   ============================================================ */
+
+/* Announcement strip */
+html.festive-theme .topbar {
+  background: #7f2f3f;
+  color: #fff4df;
+
+  border-bottom:
+    1px solid rgba(226, 187, 104, .55);
+}
+
+
+/* Keep the header light so the normal logo still works */
+html.festive-theme .header {
+  background:
+    rgba(255, 248, 232, .94);
+
+  border-bottom:
+    2px solid #b98534;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, .12);
+}
+
+
+/* Keep normal purple navigation,
+   cranberry on hover */
+html.festive-theme .nav a:hover {
+  color: #8b2f3d;
+}
