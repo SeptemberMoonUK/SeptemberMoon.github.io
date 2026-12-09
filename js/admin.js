@@ -2904,6 +2904,296 @@ async function optimiseAllExistingImages() {
     );
   }
 }
+
+async function cleanupSoldProducts() {
+  const button =
+    $("#cleanupSoldProducts");
+
+  const soldProducts =
+    state.products.filter(
+      (product) =>
+        product.sold === true
+    );
+
+
+  if (!soldProducts.length) {
+    toast(
+      "There are no sold products to clean up."
+    );
+
+    return;
+  }
+
+
+  const confirmed =
+    confirm(
+      `Clean up ${soldProducts.length} sold product${
+        soldProducts.length === 1 ? "" : "s"
+      }?\n\nThis will permanently delete the sold listings and any product images that are no longer used by another listing.`
+    );
+
+
+  if (!confirmed) {
+    return;
+  }
+
+
+  const originalText =
+    button?.textContent || "Clean up sold items";
+
+
+  if (button) {
+    button.disabled = true;
+    button.textContent =
+      "Cleaning up…";
+  }
+
+
+  let productsDeleted = 0;
+  let imagesDeleted = 0;
+  let failed = 0;
+
+
+  try {
+    /*
+      First delete the sold Firestore products.
+
+      We deliberately remove the product records before
+      deleting images. If GitHub has a temporary problem,
+      the worst case is an unused image remains behind —
+      rather than a live product being left with a broken image.
+    */
+    for (const product of soldProducts) {
+      try {
+        await deleteDoc(
+          doc(
+            db,
+            "products",
+            product.id
+          )
+        );
+
+        productsDeleted++;
+
+      } catch (error) {
+        failed++;
+
+        console.error(
+          `Could not delete sold product ${product.title}:`,
+          error
+        );
+      }
+    }
+
+
+    /*
+      Reload the catalogue so our image safety check uses
+      the products that still actually exist.
+    */
+    await loadProducts();
+
+
+    const remainingProducts =
+      [...state.products];
+
+
+    const getImagePath =
+      (product) => {
+
+        const storedPath =
+          String(
+            product?.imagePath || ""
+          )
+            .trim()
+            .replace(/^\/+/, "");
+
+
+        if (storedPath) {
+          return storedPath;
+        }
+
+
+        const imageUrl =
+          String(
+            product?.imageUrl || ""
+          ).trim();
+
+
+        if (!imageUrl) {
+          return "";
+        }
+
+
+        try {
+          const parsed =
+            new URL(
+              imageUrl,
+              window.location.origin
+            );
+
+          return parsed.pathname
+            .replace(/^\/+/, "");
+
+        } catch (_) {
+          return "";
+        }
+      };
+
+
+    /*
+      Work through each unique image that belonged to
+      a sold product.
+    */
+    const soldImagePaths =
+      new Set(
+        soldProducts
+          .map(getImagePath)
+          .filter(Boolean)
+      );
+
+
+    const user =
+      auth.currentUser;
+
+
+    if (!user) {
+      throw new Error(
+        "You must be signed in to clean up images."
+      );
+    }
+
+
+    const idToken =
+      await user.getIdToken(true);
+
+
+    for (const imagePath of soldImagePaths) {
+
+      // Never delete placeholders or anything
+      // outside the product-image folder.
+      if (
+        imagePath === "images/comingsoon.png" ||
+        !imagePath.startsWith(
+          "images/forsale/"
+        )
+      ) {
+        continue;
+      }
+
+
+      const stillUsed =
+        remainingProducts.some(
+          (product) =>
+            getImagePath(product) ===
+            imagePath
+        );
+
+
+      if (stillUsed) {
+        console.log(
+          `Keeping shared image: ${imagePath}`
+        );
+
+        continue;
+      }
+
+
+      try {
+        const response =
+          await fetch(
+            IMAGE_UPLOAD_ENDPOINT,
+            {
+              method: "DELETE",
+
+              headers: {
+                "Authorization":
+                  `Bearer ${idToken}`,
+
+                "Content-Type":
+                  "application/json"
+              },
+
+              body:
+                JSON.stringify({
+                  path: imagePath
+                })
+            }
+          );
+
+
+        /*
+          404 is harmless here: it means the image
+          was already gone.
+        */
+        if (
+          !response.ok &&
+          response.status !== 404
+        ) {
+          const result =
+            await response.json()
+              .catch(() => ({}));
+
+          throw new Error(
+            result?.error ||
+            `Image deletion failed (${response.status}).`
+          );
+        }
+
+
+        if (response.ok) {
+          imagesDeleted++;
+        }
+
+      } catch (error) {
+        failed++;
+
+        console.error(
+          `Could not delete ${imagePath}:`,
+          error
+        );
+      }
+    }
+
+
+    await loadImages();
+
+
+    toast(
+      failed
+        ? `${productsDeleted} sold listing${
+            productsDeleted === 1 ? "" : "s"
+          } deleted, ${imagesDeleted} image${
+            imagesDeleted === 1 ? "" : "s"
+          } removed. ${failed} item${
+            failed === 1 ? "" : "s"
+          } had a problem.`
+        : `${productsDeleted} sold listing${
+            productsDeleted === 1 ? "" : "s"
+          } deleted and ${imagesDeleted} unused image${
+            imagesDeleted === 1 ? "" : "s"
+          } removed.`,
+      failed > 0
+    );
+
+  } catch (error) {
+    console.error(
+      "Sold-item cleanup failed:",
+      error
+    );
+
+    toast(
+      errorMessage(error),
+      true
+    );
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent =
+        originalText;
+    }
+  }
+}
 // ============================================================
 // Events
 // ============================================================
@@ -2972,6 +3262,12 @@ function wireEvents() {
         }
       );
     });
+
+    $("#cleanupSoldProducts")
+  ?.addEventListener(
+    "click",
+    cleanupSoldProducts
+  );
 
 
   $$("[data-product-filter]")
