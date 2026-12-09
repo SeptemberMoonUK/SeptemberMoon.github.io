@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css?v=12">
   <link rel="icon" href="/favicon.ico">
   <script>setTimeout(()=>document.documentElement.classList.remove('site-checking'),3000)</script>
-  <script type="module" src="js/site.js?v=4"></script>
+  <script type="module" src="js/site.js?v=5"></script>
 </head>
 <body>
   <header class="header">
@@ -80,6 +80,57 @@
     </div>
 
   </div>
+
+  <div class="catalog-sort">
+
+  <button
+    id="sortToggle"
+    class="catalog-sort__button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="sortPanel"
+  >
+    Sort by
+    <span id="sortLabel"></span>
+  </button>
+
+  <div
+    id="sortPanel"
+    class="catalog-sort__panel"
+    hidden
+  >
+
+    <label class="catalog-sort__choice">
+      <input
+        type="radio"
+        name="catalogSort"
+        value="newest"
+        checked
+      >
+      <span>Newest → Oldest</span>
+    </label>
+
+    <label class="catalog-sort__choice">
+      <input
+        type="radio"
+        name="catalogSort"
+        value="oldest"
+      >
+      <span>Oldest → Newest</span>
+    </label>
+
+    <label class="catalog-sort__choice">
+      <input
+        type="radio"
+        name="catalogSort"
+        value="price-low"
+      >
+      <span>Price: Low → High</span>
+    </label>
+
+  </div>
+
+</div>
 
 </div>
       <div class="grid grid--4" data-product-grid="in-stock">

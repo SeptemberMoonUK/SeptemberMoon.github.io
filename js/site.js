@@ -12,6 +12,41 @@ const FALLBACK_IMAGE = "images/comingsoon.png";
 
 const activeProductFilterGroups = new Map();
 
+let activeCatalogSort =
+  "newest";
+
+
+function getProductCreatedTime(product) {
+  const createdAt =
+    product?.createdAt;
+
+
+  if (!createdAt) {
+    return null;
+  }
+
+
+  if (
+    typeof createdAt.toMillis ===
+    "function"
+  ) {
+    return createdAt.toMillis();
+  }
+
+
+  if (
+    typeof createdAt.seconds ===
+    "number"
+  ) {
+    return (
+      createdAt.seconds * 1000
+    );
+  }
+
+
+  return null;
+}
+
 function escapeHtml(value = "") {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -359,6 +394,105 @@ choices.addEventListener(
 );
 }
 
+async function setupCollectionSort() {
+  const toggle =
+    document.querySelector("#sortToggle");
+
+  const panel =
+    document.querySelector("#sortPanel");
+
+  const label =
+    document.querySelector("#sortLabel");
+
+
+  if (
+    !toggle ||
+    !panel
+  ) {
+    return;
+  }
+
+
+  toggle.addEventListener(
+    "click",
+    () => {
+      const opening =
+        panel.hidden;
+
+      panel.hidden =
+        !opening;
+
+      toggle.setAttribute(
+        "aria-expanded",
+        opening ? "true" : "false"
+      );
+    }
+  );
+
+
+  const choices =
+    panel.querySelectorAll(
+      'input[name="catalogSort"]'
+    );
+
+
+  choices.forEach((input) => {
+    input.addEventListener(
+      "change",
+      async () => {
+
+        activeCatalogSort =
+          input.value;
+
+
+        if (label) {
+          const text =
+            input
+              .closest(
+                ".catalog-sort__choice"
+              )
+              ?.querySelector("span")
+              ?.textContent
+              ?.trim() || "";
+
+          label.textContent =
+            text
+              ? `(${text})`
+              : "";
+        }
+
+
+        const grid =
+          document.querySelector(
+            '[data-product-grid="in-stock"]'
+          );
+
+
+        if (!grid) {
+          return;
+        }
+
+
+        try {
+          const products =
+            await loadProducts();
+
+          renderGrid(
+            grid,
+            products
+          );
+
+        } catch (error) {
+          console.error(
+            "Could not sort products:",
+            error
+          );
+        }
+      }
+    );
+  });
+}
+
 async function checkMaintenance() {
   if (!firebaseConfigured || document.body.dataset.maintenancePage === "true") {
     document.documentElement.classList.remove("site-checking");
@@ -443,6 +577,79 @@ function renderGrid(grid, products) {
   });
 }
 
+if (mode === "in-stock") {
+  subset.sort((a, b) => {
+    if (activeCatalogSort === "price-low") {
+      return (
+        Number(a.price || 0) -
+        Number(b.price || 0)
+      );
+    }
+
+
+    const aCreated =
+      getProductCreatedTime(a);
+
+    const bCreated =
+      getProductCreatedTime(b);
+
+
+    if (activeCatalogSort === "oldest") {
+      if (
+        aCreated !== null &&
+        bCreated !== null
+      ) {
+        return aCreated - bCreated;
+      }
+
+
+      if (aCreated === null &&
+          bCreated !== null) {
+        return -1;
+      }
+
+
+      if (aCreated !== null &&
+          bCreated === null) {
+        return 1;
+      }
+
+
+      return (
+        (a.order ?? 9999) -
+        (b.order ?? 9999)
+      );
+    }
+
+
+    // Default: newest first.
+    if (
+      aCreated !== null &&
+      bCreated !== null
+    ) {
+      return bCreated - aCreated;
+    }
+
+
+    if (aCreated !== null &&
+        bCreated === null) {
+      return -1;
+    }
+
+
+    if (aCreated === null &&
+        bCreated !== null) {
+      return 1;
+    }
+
+
+    return (
+      (a.order ?? 9999) -
+      (b.order ?? 9999)
+    );
+  });
+}
+
   if (!subset.length) {
     grid.innerHTML = '<p class="catalog-empty">Nothing is listed here just yet.</p>';
     return;
@@ -469,5 +676,6 @@ await checkMaintenance();
 await Promise.all([
   renderMaintenancePage(),
   renderProductGrids(),
-  setupCollectionFilters()
+  setupCollectionFilters(),
+  setupCollectionSort()
 ]);
