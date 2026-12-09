@@ -1955,6 +1955,10 @@ function renderSettings() {
     Boolean(
       settings.maintenanceMode
     );
+    $("#festiveThemeQuickToggle").checked =
+  Boolean(
+    settings.festiveTheme
+  );
 
 
   $("#maintenanceTitle").value =
@@ -2078,6 +2082,60 @@ function normaliseImagePath(value = "") {
     .trim()
     .replace(/^https?:\/\/[^/]+\//i, "")
     .replace(/^\/+/, "");
+}
+
+async function quickToggleFestiveTheme() {
+  const checked =
+    $("#festiveThemeQuickToggle")
+      .checked;
+
+
+  try {
+    await setDoc(
+      doc(
+        db,
+        "settings",
+        "site"
+      ),
+      {
+        festiveTheme:
+          checked,
+
+        updatedAt:
+          serverTimestamp()
+      },
+      {
+        merge: true
+      }
+    );
+
+
+    state.settings = {
+      ...state.settings,
+      festiveTheme: checked
+    };
+
+
+    renderSettings();
+
+
+    toast(
+      checked
+        ? "Festive theme is on."
+        : "Festive theme is off."
+    );
+
+  } catch (error) {
+
+    $("#festiveThemeQuickToggle").checked =
+      !checked;
+
+
+    toast(
+      errorMessage(error),
+      true
+    );
+  }
 }
 
 
@@ -3384,6 +3442,11 @@ function wireEvents() {
     "change",
     quickToggleMaintenance
   );
+
+  $("#festiveThemeQuickToggle").addEventListener(
+  "change",
+  quickToggleFestiveTheme
+);
 
 $("#imageSearch").addEventListener(
   "input",
