@@ -1050,3 +1050,74 @@ html.site-checking body{visibility:hidden}
     padding: 1.5rem;
   }
 }
+
+/* ============================================================
+   Festive Theme
+   ============================================================ */
+
+html.festive-theme {
+  --festive-green: #244a3a;
+  --festive-red: #8b2f3d;
+  --festive-cream: #fff8ec;
+  --festive-gold: #b98534;
+  --festive-plum: #4f3558;
+}
+
+
+/* Keep the main September Moon look,
+   just add a seasonal layer. */
+html.festive-theme body {
+  background-color: var(--festive-cream);
+
+  background-image:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(36, 74, 58, .035),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 18%,
+      rgba(139, 47, 61, .03),
+      transparent 30%
+    );
+}
+
+
+/* Subtle festive borders on card-style areas */
+html.festive-theme .catalog-filter,
+html.festive-theme .catalog-sort,
+html.festive-theme .label-card {
+  border-color:
+    rgba(36, 74, 58, .28);
+}
+
+
+/* Tiny evergreen accent on headings */
+html.festive-theme h1,
+html.festive-theme h2 {
+  text-shadow:
+    0 1px 0 rgba(36, 74, 58, .04);
+}
+
+
+/* Decorative seasonal rule */
+html.festive-theme .festive-divider {
+  height: 2px;
+  margin: 1.25rem auto;
+
+  max-width: 220px;
+
+  border: 0;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      var(--festive-green),
+      var(--festive-gold),
+      var(--festive-red),
+      transparent
+    );
+
+  opacity: .7;
+}
