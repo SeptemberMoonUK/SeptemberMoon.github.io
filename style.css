@@ -1136,3 +1136,21 @@ html.festive-theme body {
 
   background-attachment: fixed;
 }
+
+/* Festive text colours on dark wallpaper */
+html.festive-theme .hero h1,
+html.festive-theme #collections .section__head h2 {
+  color: #e2bb68;
+
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, .45);
+}
+
+
+html.festive-theme .hero .lead,
+html.festive-theme #collections .section__head p {
+  color: #f5ead5;
+
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, .55);
+}
