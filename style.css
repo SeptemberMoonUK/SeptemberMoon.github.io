@@ -1154,3 +1154,9 @@ html.festive-theme #collections .section__head p {
   text-shadow:
     0 1px 3px rgba(0, 0, 0, .55);
 }
+
+/* Festive homepage hero image */
+html.festive-theme #heroImage {
+  content:
+    url("images/heroimage2.png");
+}
