@@ -58,6 +58,7 @@
         <button class="admin-nav__item is-active" data-tab="overview" type="button">Overview</button>
         <button class="admin-nav__item" data-tab="products" type="button">Products</button>
         <button class="admin-nav__item" data-tab="images" type="button">Images</button>
+        <button class="admin-nav__item" data-tab="labels" type="button">Labels</button>
         <button class="admin-nav__item" data-tab="settings" type="button">Site settings</button>
       </nav>
 
@@ -81,13 +82,13 @@
           <a class="admin-btn" href="index.html" target="_blank" rel="noopener">View website ↗</a>
           <button id="addProductTop" class="admin-btn admin-btn--primary" type="button">+ Add product</button>
           <button
-  id="optimiseAllImages"
-  class="admin-btn"
-  type="button"
-  hidden
->
-  Optimise all images
-</button>
+            id="optimiseAllImages"
+            class="admin-btn"
+            type="button"
+            hidden
+          >
+            Optimise all images
+          </button>
         </div>
       </header>
 
@@ -178,15 +179,42 @@
           </label>
           <div id="uploadProgress" class="upload-progress" aria-live="polite"></div>
         </section>
+
         <div class="search-box" style="margin-top:18px;">
-  <input
-    id="imageSearch"
-    type="search"
-    placeholder="Search images by filename..."
-    autocomplete="off"
-  >
-</div>
+          <input
+            id="imageSearch"
+            type="search"
+            placeholder="Search images by filename..."
+            autocomplete="off"
+          >
+        </div>
+
         <div id="imageLibrary" class="image-library"></div>
+      </section>
+
+      <section class="admin-panel" data-panel="labels">
+        <section class="admin-card">
+          <div class="card-heading">
+            <div>
+              <h2>Vintage Labels</h2>
+              <p>Add and manage the labels shown in the Vintage Label Guide.</p>
+            </div>
+
+            <button
+              id="addLabel"
+              class="admin-btn admin-btn--primary"
+              type="button"
+            >
+              + Add label
+            </button>
+          </div>
+
+          <div id="labelsAdminList" class="admin-list">
+            <div class="empty-state">
+              Loading labels…
+            </div>
+          </div>
+        </section>
       </section>
 
       <section class="admin-panel" data-panel="settings">
@@ -237,19 +265,23 @@
       </div>
 
       <input id="productId" type="hidden">
+
       <div class="form-grid form-grid--2">
         <label class="field field--span-2">
           <span>Title</span>
           <input id="productTitle" required maxlength="140">
         </label>
+
         <label class="field field--span-2">
           <span>Description</span>
           <textarea id="productDescription" rows="3" maxlength="500"></textarea>
         </label>
+
         <label class="field">
           <span>Price (£)</span>
           <input id="productPrice" type="number" min="0" step="0.01" required>
         </label>
+
         <label class="field">
           <span>Collection</span>
           <select id="productCollection">
@@ -257,22 +289,27 @@
             <option value="coming-soon">Coming soon</option>
           </select>
         </label>
+
         <label class="field field--span-2">
           <span>Image URL or existing local path</span>
           <input id="productImageUrl" placeholder="images/forsale/example.png or https://…">
         </label>
+
         <label class="field field--span-2">
           <span>Upload a replacement image</span>
           <input id="productImageFile" type="file" accept="image/*">
           <small>Uploading here stores the image in your Firebase image library.</small>
         </label>
+
         <div class="image-preview-wrap field--span-2">
           <img id="productImagePreview" alt="Product preview" hidden>
         </div>
+
         <label class="field">
           <span>eBay link</span>
           <input id="productEbayUrl" type="url" placeholder="https://…">
         </label>
+
         <label class="field">
           <span>Vinted link</span>
           <input id="productVintedUrl" type="url" placeholder="https://…">
@@ -291,14 +328,17 @@
         <button id="cancelProduct" class="admin-btn" type="button">Cancel</button>
         <button id="saveProduct" class="admin-btn admin-btn--primary" type="submit">Save product</button>
       </div>
+
       <p id="productFormError" class="form-error" role="alert"></p>
     </form>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script type="module" src="js/admin.js?v=17"></script>
   <script type="module" src="js/admin-faq.js?v=1"></script>
   <script type="module" src="js/admin-testimonials.js?v=1"></script>
   <script type="module" src="js/admin-filters.js?v=5"></script>
+  <script type="module" src="js/admin-labels.js?v=1"></script>
 </body>
 </html>
