@@ -1,10 +1,10 @@
 const labels = [
   {
-    name: "Polly Flinders",
-    image: "images/labels/polly-flinders.png",
-    category: "Premium",
+    name: "Bryan",
+    image: "images/labels/bryan.png",
+    category: "Mid-Premium",
     description:
-      "Known for beautifully detailed children's dresses, often featuring embroidery, smocking and traditional styling."
+      "Known for beautifully detailed children's dresses, often frills, lace and calico prints."
   },
 
   {
